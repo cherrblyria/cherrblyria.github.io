@@ -55,4 +55,11 @@ const createDust = () => {
   dust.append(...particles);
 };
 
-if (dust) createDust();
+if (dust) {
+  createDust();
+
+  // Nothing is visible in a background tab, so stop the field entirely.
+  document.addEventListener("visibilitychange", () => {
+    dust.classList.toggle("is-paused", document.hidden);
+  });
+}
