@@ -113,3 +113,24 @@ if (cursorGlow) {
     if (document.hidden) hideGlow();
   });
 }
+
+// The fanned haruka screenshots open their full-size image in a modal.
+const lightbox = document.querySelector("#screenshot-lightbox");
+const lightboxImage = lightbox?.querySelector("img");
+const lightboxCaption = lightbox?.querySelector("figcaption span");
+
+for (const card of document.querySelectorAll("[data-lightbox]")) {
+  card.addEventListener("click", () => {
+    const image = card.querySelector("img");
+    if (!lightbox || !lightboxImage || !image) return;
+
+    lightboxImage.src = image.currentSrc || image.src;
+    lightboxImage.alt = image.alt;
+    if (lightboxCaption) lightboxCaption.textContent = image.alt;
+    lightbox.showModal();
+  });
+}
+
+lightbox?.addEventListener("click", (event) => {
+  if (event.target === lightbox) lightbox.close();
+});

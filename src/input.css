@@ -39,7 +39,36 @@
 }
 
 .scrolled .wmu {
-  @apply mr-0.5 p-1 text-sm;
+  @apply my-0.5 mr-0.5 p-1 text-sm;
+}
+
+/* Fanned screenshot deck inside the haruka card. All cards share a pivot
+   well below the deck, so equal angle steps produce an even arc; hovering
+   only has to lift the card. */
+.shot-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56%;
+  translate: -50% -50%;
+  rotate: var(--fan-rot, 0deg);
+  transform-origin: 50% 400%;
+  transition:
+    translate 200ms ease-out,
+    rotate 200ms ease-out,
+    box-shadow 200ms ease-out;
+}
+
+.shot-card:hover,
+.shot-card:focus-visible {
+  translate: -50% calc(-50% - 12%);
+  z-index: 50;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot-card {
+    transition: none;
+  }
 }
 
 @keyframes section-fade-in {

@@ -1,35 +1,37 @@
 # AGENTS.md
 
-Personal portfolio for `cherrblyria.github.io`: plain static HTML/CSS/JS, no framework/bundler/tests/lint. Deployed by GitHub Pages from repo root.
+Personal portfolio for `cherrblyria.github.io`: static HTML/CSS/JS, no framework/bundler/tests/lint/typecheck. GitHub Pages deploys the repo root.
 
 ## Commands
 
 ```bash
 npm install                 # or: nix develop (flake.nix provides Node)
-npm run dev                 # Tailwind watch + serve (repo root)
-npx tailwindcss -i ./src/input.css -o ./src/output.css --minify   # one-off CSS build (same as CI)
+npm run dev                 # one-off CSS build + live-server on :3000
+npm run css                 # rebuild src/output.css after CSS/Tailwind class edits
+npx tailwindcss -i ./src/input.css -o ./src/output.css --minify   # CI-equivalent build
 npm run format              # Prettier --write . (whole repo)
 ```
 
-- `npm run css` is **not** a one-off build: it runs `format` + `tailwindcss --watch` concurrently, never exits, and rewrites files. Use the `npx tailwindcss ...` command for CI-equivalent builds.
-- Serve the repo root (`npm run serve` / `npm run dev`); opening `index.html` via `file://` breaks root-absolute `/assets/...` paths and the module script.
-- No `.prettierignore`; `npm run format` rewrites the whole repo, including docs like `AGENTS.md`.
+- `npm run dev` has no CSS watcher: `live-server` auto-reloads on file changes, but CSS only updates after `npm run css`. It uses `--no-browser`; open `http://localhost:3000/`.
+- Serve the repo root; opening `index.html` via `file://` breaks root-absolute `/assets/...` paths and the module script.
+- `.prettierrc` only enables `prettier-plugin-tailwindcss`; there is no `tailwind.config.*` or `.prettierignore`, so `npm run format` rewrites the whole repo, including docs.
 - No test/lint/typecheck. Verify by building CSS, loading the page, and checking the browser console.
 
 ## Generated CSS / Tailwind v4
 
-- `src/output.css` is gitignored and linked by `index.html`; fresh clones look unstyled until generated. Never hand-edit it.
+- `src/output.css` is gitignored and linked by `index.html`; fresh clones look unstyled until generated. Never hand-edit it. Edit `src/input.css` and Tailwind classes in `index.html`, then run `npm run css`. CI minifies the output; local builds do not.
 - `src/dust.css` styles the background dust and is imported by `src/input.css`; `src/script.js` fills the fixed `.dust` overlay with randomly timed particles. The overlay sits at `z-index: 0`, so `main` and `footer` are `relative z-10` to stay above it.
+- `src/cursor-glow.css` paints a pointer-following radial glow in the same `z-index: 0` layer. `src/script.js` writes `--glow-x`/`--glow-y` at most once per frame and disables the glow for touch pointers and reduced-motion users.
 - Flaticon Uicons: `src/icons.css` holds only the icons the page uses — the `@font-face` blocks and base `i[class^=…]` rules are copied verbatim from the CDN stylesheets, and the font files still load from Flaticon's CDN. Interface icons use the regular-rounded family (`fi-rr-*`) and brand icons use the brands family (`fi-brands-*`). Adding an icon means adding its `content` codepoint here; the full CDN stylesheets are 346 KB for ~7,000 unused rules.
 - Web fonts come from Google Fonts via a `<link>` in `index.html` (not an `@import` in CSS, which would serialize the request behind `output.css`). The URL requests only the faces the page actually renders; dropping an italic face or narrowing a weight range there will change rendering.
-- No `tailwind.config.*` or Prettier config files. Tailwind v4 theme tokens live in `@theme` in `src/input.css`; dark mode overrides CSS variables in a `prefers-color-scheme: dark` block. Edit `src/input.css` and Tailwind classes in `index.html`, then regenerate.
+- Tailwind v4 theme tokens live in `@theme` in `src/input.css`; dark mode overrides CSS variables in a `prefers-color-scheme: dark` block.
 
 ## Layout / Behavior
 
-- `index.html` is the whole page: `#home`, `#about`, `#projects`, `#stack`, `#contact` anchor sections. Only `#home` has real content; others are placeholder cards.
+- `index.html` is the whole page: `#home`, `#about`, `#projects`, `#stack`, `#contact` anchor sections.
 - `src/script.js` toggles `.scrolled` on `body > header > div` on scroll; restructuring the header breaks this selector. Scroll events are coalesced with `requestAnimationFrame`, and the dust field is paused while the tab is hidden. It is loaded as `<script type="module" src="src/script.js">`.
-- `src/cursor-glow.css` paints a pointer-following radial glow in the same `z-index: 0` layer as the dust, so it stays behind the `z-10` cards. `src/script.js` writes `--glow-x`/`--glow-y` at most once per frame and disables the glow for touch pointers and reduced-motion users; keep the glow's animation limited to `transform` and `opacity`.
-- Keep the navbar and `.wmu` transitions limited to cheap properties: `backdrop-filter` and `font-size` snap rather than ease, because animating them forces compositor/layout work on every frame. `src/dust.css` keeps a static glow on each particle and animates only `transform` and `opacity`; reintroducing animated `box-shadow` will repaint all 80 particles every frame.
+- `.section-reveal` animations use CSS view timelines on cards, not the anchor `<section>` itself; moving the animation to the section makes the scroll landing point disagree with what is drawn.
+- Keep the navbar transitions limited to cheap properties: `backdrop-filter` snaps rather than eases, because animating it forces compositor work on every frame. `.wmu` stretches into the navbar's padding when unscrolled, then eases `font-size` along with `margin-right`, `margin-top`, `margin-bottom`, and `padding` as it returns to the compact navbar, so its text and pill radius shrink smoothly (at the cost of layout work on that one button). `src/dust.css` keeps a static glow on each particle and animates only `transform` and `opacity`; reintroducing animated `box-shadow` will repaint all 80 particles every frame.
 - `assets/` uses root-absolute paths (e.g. `/assets/pfp.webp`) because Pages serves the repo root.
 
 ## Deploy

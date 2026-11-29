@@ -5,14 +5,14 @@
   },
   "devDependencies": {
     "concurrently": "^10.0.7",
+    "live-server": "^1.2.2",
     "prettier": "^3.9.10",
-    "prettier-plugin-tailwindcss": "^0.8.1",
-    "serve": "^14.2.7"
+    "prettier-plugin-tailwindcss": "^0.8.1"
   },
   "scripts": {
     "format": "prettier --write .",
-    "css": "concurrently \"npm:format\" \"tailwindcss -i ./src/input.css -o ./src/output.css --watch\"",
-    "serve": "serve",
+    "css": "tailwindcss -i ./src/input.css -o ./src/output.css",
+    "serve": "live-server --port=3000 --no-browser",
     "dev": "concurrently \"npm:css\" \"npm:serve\""
   }
 }

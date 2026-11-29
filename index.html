@@ -89,7 +89,7 @@
 
         <a
           href="#contact"
-          class="wmu font-dm-sans bg-accent text-md text-on-accent justify-self-end rounded-[1em] p-1.5 text-nowrap shadow-md transition-[margin-right,padding,filter] duration-300 ease-in-out hover:brightness-110 active:brightness-110 motion-reduce:transition-none"
+          class="wmu font-dm-sans bg-accent text-md text-on-accent -my-1 -mr-1 flex items-center self-stretch justify-self-end rounded-full p-1.5 text-nowrap shadow-md transition-[margin-right,margin-top,margin-bottom,padding,filter,font-size] duration-300 ease-in-out hover:brightness-110 active:brightness-110 motion-reduce:transition-none md:-my-2 md:-mr-2"
         >
           wake me up
         </a>
@@ -256,7 +256,7 @@
 
       <section
         id="projects"
-        class="grid scroll-mt-18 grid-cols-1 gap-4 sm:grid-cols-2 md:scroll-mt-20 md:gap-5 lg:grid-cols-3"
+        class="grid scroll-mt-18 grid-cols-1 gap-4 sm:grid-cols-2 md:scroll-mt-20 md:gap-5 lg:grid-cols-6"
       >
         <div class="section-reveal col-span-full flex flex-col gap-1 px-1">
           <h2 class="font-fraunces text-3xl md:text-4xl">
@@ -272,11 +272,15 @@
             Things I've built, used, or just vibe coded.
           </p>
         </div>
-        <a
-          href="https://github.com/cherrblyria/haruka"
-          class="section-reveal border-edge bg-surface/75 flex min-h-52 flex-col justify-between rounded-3xl border-2 p-6 backdrop-blur-xs transition delay-10 duration-300 ease-in-out hover:-translate-y-1 hover:scale-103 hover:shadow-lg motion-reduce:transition-none md:p-8"
+        <div
+          class="section-reveal border-edge bg-surface/75 relative flex min-h-52 flex-col justify-between rounded-3xl border-2 p-6 backdrop-blur-xs transition delay-10 duration-300 ease-in-out hover:-translate-y-1 hover:scale-103 hover:shadow-lg motion-reduce:transition-none sm:col-span-2 md:p-8 lg:col-span-4 lg:row-span-2"
         >
-          <div>
+          <a
+            href="https://github.com/cherrblyria/haruka"
+            aria-label="View haruka on GitHub"
+            class="absolute inset-0 z-0 rounded-3xl"
+          ></a>
+          <div class="pointer-events-none relative z-10">
             <p
               class="font-fraunces flex items-center gap-2 text-2xl md:text-3xl"
             >
@@ -284,29 +288,152 @@
                 class="fi fi-rr-snowflake text-accent text-2xl leading-none"
                 aria-hidden="true"
               ></i>
-              haruka <span class="text-accent">↗</span>
+              <a
+                href="https://github.com/cherrblyria/haruka"
+                class="hover:text-accent pointer-events-auto transition-colors"
+                >haruka</a
+              >
+              <span class="text-accent">↗</span>
             </p>
             <p class="text-ink-card mt-3 text-sm md:text-base">
               Daily-driver NixOS config, Noctalia family with a Project
               Sekai-inspired touch.
             </p>
+            <div class="mt-8 flex flex-wrap gap-2">
+              <span class="border-edge rounded-full border px-3 py-1 text-xs"
+                >NixOS</span
+              >
+              <span class="border-edge rounded-full border px-3 py-1 text-xs"
+                >Noctalia</span
+              >
+              <span
+                class="bg-accent/20 text-on-accent dark:text-accent rounded-full px-3 py-1 text-xs font-medium"
+                >active</span
+              >
+            </div>
+          </div>
+          <div
+            class="relative -mx-2 mt-6 h-40 sm:mx-0 sm:h-72 lg:h-80"
+            role="group"
+            aria-label="Haruka screenshots — select one to view full size"
+          >
+            <button
+              type="button"
+              data-lightbox
+              class="shot-card border-edge focus-visible:ring-accent z-10 cursor-pointer overflow-hidden rounded-2xl border-2 bg-mauve-900 shadow-lg [--fan-rot:-9deg] focus-visible:ring-2"
+            >
+              <img
+                src="/assets/haruka-win11.webp"
+                alt="Windows 11-inspired bar in Haruka"
+                loading="lazy"
+                decoding="async"
+                class="pointer-events-none aspect-video w-full object-cover"
+              />
+            </button>
+            <button
+              type="button"
+              data-lightbox
+              class="shot-card border-edge focus-visible:ring-accent z-20 cursor-pointer overflow-hidden rounded-2xl border-2 bg-mauve-900 shadow-lg [--fan-rot:-3deg] focus-visible:ring-2"
+            >
+              <img
+                src="/assets/haruka-windows.webp"
+                alt="Floating windows on the Haruka desktop"
+                loading="lazy"
+                decoding="async"
+                class="pointer-events-none aspect-video w-full object-cover"
+              />
+            </button>
+            <button
+              type="button"
+              data-lightbox
+              class="shot-card border-edge focus-visible:ring-accent z-30 cursor-pointer overflow-hidden rounded-2xl border-2 bg-mauve-900 shadow-lg [--fan-rot:3deg] focus-visible:ring-2"
+            >
+              <img
+                src="/assets/haruka-desktop.webp"
+                alt="Haruka desktop with a notch-style bar"
+                loading="lazy"
+                decoding="async"
+                class="pointer-events-none aspect-video w-full object-cover"
+              />
+            </button>
+            <button
+              type="button"
+              data-lightbox
+              class="shot-card border-edge focus-visible:ring-accent z-40 cursor-pointer overflow-hidden rounded-2xl border-2 bg-mauve-900 shadow-lg [--fan-rot:9deg] focus-visible:ring-2"
+            >
+              <img
+                src="/assets/haruka-lockscreen.webp"
+                alt="Polaroid-inspired Haruka lockscreen"
+                loading="lazy"
+                decoding="async"
+                class="pointer-events-none aspect-video w-full object-cover"
+              />
+            </button>
+          </div>
+        </div>
+        <a
+          href="https://github.com/cherrblyria/angel-arch"
+          class="section-reveal border-edge bg-surface/75 flex min-h-52 flex-col justify-between rounded-3xl border-2 p-6 backdrop-blur-xs transition delay-10 duration-300 ease-in-out hover:-translate-y-1 hover:scale-103 hover:shadow-lg motion-reduce:transition-none md:p-8 lg:col-span-2"
+        >
+          <div>
+            <p
+              class="font-fraunces flex items-center gap-2 text-2xl md:text-3xl"
+            >
+              <i
+                class="fi fi-rr-angel text-accent text-2xl leading-none"
+                aria-hidden="true"
+              ></i>
+              angel-arch <span class="text-accent">↗</span>
+            </p>
+            <p class="text-ink-card mt-3 text-sm md:text-base">
+              Monochrome Hyprland dotfiles, tuned for one machine.
+            </p>
           </div>
           <div class="mt-8 flex flex-wrap gap-2">
             <span class="border-edge rounded-full border px-3 py-1 text-xs"
-              >NixOS</span
+              >Hyprland</span
             >
             <span class="border-edge rounded-full border px-3 py-1 text-xs"
-              >Noctalia</span
+              >Dotfiles</span
             >
-            <span
-              class="bg-accent/20 text-on-accent dark:text-accent rounded-full px-3 py-1 text-xs font-medium"
-              >active</span
+            <span class="border-edge rounded-full border px-3 py-1 text-xs"
+              >archived</span
+            >
+          </div>
+        </a>
+        <a
+          href="https://github.com/cherrblyria/midnight-bloom/tree/mangowm"
+          class="section-reveal border-edge bg-surface/75 flex min-h-52 flex-col justify-between rounded-3xl border-2 p-6 backdrop-blur-xs transition delay-10 duration-300 ease-in-out hover:-translate-y-1 hover:scale-103 hover:shadow-lg motion-reduce:transition-none md:p-8 lg:col-span-2"
+        >
+          <div>
+            <p
+              class="font-fraunces flex items-center gap-2 text-2xl md:text-3xl"
+            >
+              <i
+                class="fi fi-rr-moon-stars text-accent text-2xl leading-none"
+                aria-hidden="true"
+              ></i>
+              midnight-bloom <span class="text-accent">↗</span>
+            </p>
+            <p class="text-ink-card mt-3 text-sm md:text-base">
+              Cozy Catppuccin Mocha MangoWM setup.
+            </p>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-2">
+            <span class="border-edge rounded-full border px-3 py-1 text-xs"
+              >MangoWM</span
+            >
+            <span class="border-edge rounded-full border px-3 py-1 text-xs"
+              >Dotfiles</span
+            >
+            <span class="border-edge rounded-full border px-3 py-1 text-xs"
+              >archived</span
             >
           </div>
         </a>
         <a
           href="https://github.com/cherrblyria/kawa-archived"
-          class="section-reveal border-edge bg-surface/75 flex min-h-52 flex-col justify-between rounded-3xl border-2 p-6 backdrop-blur-xs transition delay-10 duration-300 ease-in-out hover:-translate-y-1 hover:scale-103 hover:shadow-lg motion-reduce:transition-none md:p-8"
+          class="section-reveal border-edge bg-surface/75 flex min-h-52 flex-col justify-between rounded-3xl border-2 p-6 backdrop-blur-xs transition delay-10 duration-300 ease-in-out hover:-translate-y-1 hover:scale-103 hover:shadow-lg motion-reduce:transition-none md:p-8 lg:col-span-3"
         >
           <div>
             <p
@@ -337,7 +464,7 @@
         </a>
         <a
           href="https://github.com/cherrblyria/pymoro"
-          class="section-reveal border-edge bg-surface/75 flex min-h-52 flex-col justify-between rounded-3xl border-2 p-6 backdrop-blur-xs transition delay-10 duration-300 ease-in-out hover:-translate-y-1 hover:scale-103 hover:shadow-lg motion-reduce:transition-none md:p-8"
+          class="section-reveal border-edge bg-surface/75 flex min-h-52 flex-col justify-between rounded-3xl border-2 p-6 backdrop-blur-xs transition delay-10 duration-300 ease-in-out hover:-translate-y-1 hover:scale-103 hover:shadow-lg motion-reduce:transition-none md:p-8 lg:col-span-3"
         >
           <div>
             <p
@@ -366,75 +493,6 @@
             >
           </div>
         </a>
-        <a
-          href="https://github.com/cherrblyria/angel-arch"
-          class="section-reveal border-edge bg-surface/75 flex min-h-52 flex-col justify-between rounded-3xl border-2 p-6 backdrop-blur-xs transition delay-10 duration-300 ease-in-out hover:-translate-y-1 hover:scale-103 hover:shadow-lg motion-reduce:transition-none md:p-8"
-        >
-          <div>
-            <p
-              class="font-fraunces flex items-center gap-2 text-2xl md:text-3xl"
-            >
-              <i
-                class="fi fi-rr-angel text-accent text-2xl leading-none"
-                aria-hidden="true"
-              ></i>
-              angel-arch <span class="text-accent">↗</span>
-            </p>
-            <p class="text-ink-card mt-3 text-sm md:text-base">
-              Monochrome Hyprland dotfiles, tuned for one machine.
-            </p>
-          </div>
-          <div class="mt-8 flex flex-wrap gap-2">
-            <span class="border-edge rounded-full border px-3 py-1 text-xs"
-              >Hyprland</span
-            >
-            <span class="border-edge rounded-full border px-3 py-1 text-xs"
-              >Dotfiles</span
-            >
-            <span class="border-edge rounded-full border px-3 py-1 text-xs"
-              >archived</span
-            >
-          </div>
-        </a>
-        <a
-          href="https://github.com/cherrblyria/midnight-bloom/tree/mangowm"
-          class="section-reveal border-edge bg-surface/75 flex min-h-52 flex-col justify-between rounded-3xl border-2 p-6 backdrop-blur-xs transition delay-10 duration-300 ease-in-out hover:-translate-y-1 hover:scale-103 hover:shadow-lg motion-reduce:transition-none md:p-8"
-        >
-          <div>
-            <p
-              class="font-fraunces flex items-center gap-2 text-2xl md:text-3xl"
-            >
-              <i
-                class="fi fi-rr-moon-stars text-accent text-2xl leading-none"
-                aria-hidden="true"
-              ></i>
-              midnight-bloom <span class="text-accent">↗</span>
-            </p>
-            <p class="text-ink-card mt-3 text-sm md:text-base">
-              Cozy Catppuccin Mocha MangoWM setup.
-            </p>
-          </div>
-          <div class="mt-8 flex flex-wrap gap-2">
-            <span class="border-edge rounded-full border px-3 py-1 text-xs"
-              >MangoWM</span
-            >
-            <span class="border-edge rounded-full border px-3 py-1 text-xs"
-              >Dotfiles</span
-            >
-            <span class="border-edge rounded-full border px-3 py-1 text-xs"
-              >archived</span
-            >
-          </div>
-        </a>
-        <div
-          class="section-reveal border-edge bg-surface/75 relative isolate hidden min-h-52 items-center justify-center rounded-3xl border-2 border-dotted p-6 opacity-60 backdrop-blur-xs transition delay-10 duration-300 ease-in-out hover:-translate-y-1 hover:scale-103 hover:opacity-100 hover:shadow-lg motion-reduce:transition-none md:flex md:p-8"
-        >
-          <p
-            class="font-dm-sans text-ink-soft text-center text-sm font-medium select-none md:text-base"
-          >
-            still writing — work in progress
-          </p>
-        </div>
       </section>
 
       <section
@@ -699,6 +757,33 @@
         <a href="#top"> back to top ↑ </a>
       </div>
     </footer>
+
+    <dialog
+      id="screenshot-lightbox"
+      aria-label="Screenshot viewer"
+      class="border-edge bg-surface/95 m-auto max-h-[90vh] max-w-[min(94vw,1200px)] overflow-auto rounded-3xl border-2 p-3 shadow-2xl backdrop:bg-mauve-950/80 backdrop:backdrop-blur-sm md:p-5"
+    >
+      <figure class="flex flex-col gap-3">
+        <img
+          id="screenshot-lightbox-image"
+          class="max-h-[76vh] w-full rounded-2xl object-contain"
+          alt=""
+        />
+        <figcaption
+          class="font-dm-sans text-ink-card flex items-center justify-between gap-4 text-sm"
+        >
+          <span id="screenshot-lightbox-caption"></span>
+          <form method="dialog">
+            <button
+              type="submit"
+              class="border-edge hover:bg-accent/20 cursor-pointer rounded-full border px-4 py-1.5 transition-colors"
+            >
+              Close
+            </button>
+          </form>
+        </figcaption>
+      </figure>
+    </dialog>
 
     <script type="module" src="src/script.js"></script>
   </body>
