@@ -28,6 +28,7 @@ npm run format              # Prettier --write . (whole repo)
 
 - `index.html` is the whole page: `#home`, `#about`, `#projects`, `#stack`, `#contact` anchor sections. Only `#home` has real content; others are placeholder cards.
 - `src/script.js` toggles `.scrolled` on `body > header > div` on scroll; restructuring the header breaks this selector. Scroll events are coalesced with `requestAnimationFrame`, and the dust field is paused while the tab is hidden. It is loaded as `<script type="module" src="src/script.js">`.
+- `src/cursor-glow.css` paints a pointer-following radial glow in the same `z-index: 0` layer as the dust, so it stays behind the `z-10` cards. `src/script.js` writes `--glow-x`/`--glow-y` at most once per frame and disables the glow for touch pointers and reduced-motion users; keep the glow's animation limited to `transform` and `opacity`.
 - Keep the navbar and `.wmu` transitions limited to cheap properties: `backdrop-filter` and `font-size` snap rather than ease, because animating them forces compositor/layout work on every frame. `src/dust.css` keeps a static glow on each particle and animates only `transform` and `opacity`; reintroducing animated `box-shadow` will repaint all 80 particles every frame.
 - `assets/` uses root-absolute paths (e.g. `/assets/pfp.webp`) because Pages serves the repo root.
 

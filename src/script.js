@@ -63,3 +63,53 @@ if (dust) {
     dust.classList.toggle("is-paused", document.hidden);
   });
 }
+
+// Ambient glow follows the pointer in the z-0 layer, behind the cards.
+const cursorGlow = document.querySelector(".cursor-glow");
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+let glowFrame = 0;
+let glowX = window.innerWidth / 2;
+let glowY = window.innerHeight / 2;
+
+const setGlowPosition = () => {
+  cursorGlow.style.setProperty("--glow-x", `${glowX}px`);
+  cursorGlow.style.setProperty("--glow-y", `${glowY}px`);
+};
+
+const paintGlow = () => {
+  glowFrame = 0;
+  setGlowPosition();
+};
+
+const hideGlow = () => cursorGlow.classList.remove("is-visible");
+
+const onPointerMove = (event) => {
+  if (
+    !finePointer.matches ||
+    reducedMotion.matches ||
+    event.pointerType === "touch"
+  ) {
+    return;
+  }
+
+  const appearing = !cursorGlow.classList.contains("is-visible");
+  glowX = event.clientX;
+  glowY = event.clientY;
+  cursorGlow.classList.add("is-visible");
+
+  // Place the glow before it fades in; subsequent moves are coalesced into
+  // one style write per frame.
+  if (appearing) setGlowPosition();
+  else if (!glowFrame) glowFrame = requestAnimationFrame(paintGlow);
+};
+
+if (cursorGlow) {
+  window.addEventListener("pointermove", onPointerMove, { passive: true });
+  document.addEventListener("pointerleave", hideGlow);
+  window.addEventListener("blur", hideGlow);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) hideGlow();
+  });
+}

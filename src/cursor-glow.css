@@ -1,0 +1,52 @@
+/* Ambient glow that follows the pointer in the z-0 background layer, behind
+   the z-10 cards. Only transform and opacity change while the pointer moves. */
+.cursor-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cursor-glow::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40rem;
+  height: 40rem;
+  /* Negative margins center the circle on the pointer coordinates. */
+  margin: -20rem 0 0 -20rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--color-accent) 22%, transparent) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--color-accent) 9%, transparent) 0%,
+      transparent 72%
+    );
+  opacity: 0;
+  transform: translate3d(var(--glow-x, 50vw), var(--glow-y, 50vh), 0);
+  transition: opacity 300ms ease-out;
+  will-change: transform, opacity;
+}
+
+.cursor-glow.is-visible::before {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-glow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-glow {
+    display: none;
+  }
+}
