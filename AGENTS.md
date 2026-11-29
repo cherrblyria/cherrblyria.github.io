@@ -7,7 +7,7 @@ Personal portfolio for `cherrblyria.github.io`: plain static HTML/CSS/JS, no fra
 ```bash
 npm install                 # or: nix develop (flake.nix provides Node)
 npm run dev                 # Tailwind watch + serve (repo root)
-npx tailwindcss -i ./src/input.css -o ./src/output.css   # one-off CSS build (same as CI)
+npx tailwindcss -i ./src/input.css -o ./src/output.css --minify   # one-off CSS build (same as CI)
 npm run format              # Prettier --write . (whole repo)
 ```
 
@@ -20,18 +20,20 @@ npm run format              # Prettier --write . (whole repo)
 
 - `src/output.css` is gitignored and linked by `index.html`; fresh clones look unstyled until generated. Never hand-edit it.
 - `src/dust.css` styles the background dust and is imported by `src/input.css`; `src/script.js` fills the fixed `.dust` overlay with randomly timed particles. The overlay sits at `z-index: 0`, so `main` and `footer` are `relative z-10` to stay above it.
-- Flaticon Uicons are loaded from the CDN in `index.html`; interface icons use the regular-rounded stylesheet (`fi-rr-*`) and brand icons use the brands stylesheet (`fi-brands-*`).
+- Flaticon Uicons: `src/icons.css` holds only the icons the page uses — the `@font-face` blocks and base `i[class^=…]` rules are copied verbatim from the CDN stylesheets, and the font files still load from Flaticon's CDN. Interface icons use the regular-rounded family (`fi-rr-*`) and brand icons use the brands family (`fi-brands-*`). Adding an icon means adding its `content` codepoint here; the full CDN stylesheets are 346 KB for ~7,000 unused rules.
+- Web fonts come from Google Fonts via a `<link>` in `index.html` (not an `@import` in CSS, which would serialize the request behind `output.css`). The URL requests only the faces the page actually renders; dropping an italic face or narrowing a weight range there will change rendering.
 - No `tailwind.config.*` or Prettier config files. Tailwind v4 theme tokens live in `@theme` in `src/input.css`; dark mode overrides CSS variables in a `prefers-color-scheme: dark` block. Edit `src/input.css` and Tailwind classes in `index.html`, then regenerate.
 
 ## Layout / Behavior
 
 - `index.html` is the whole page: `#home`, `#about`, `#projects`, `#stack`, `#contact` anchor sections. Only `#home` has real content; others are placeholder cards.
-- `src/script.js` toggles `.scrolled` on `body > header > div` on scroll; restructuring the header breaks this selector. It is loaded as `<script type="module" src="src/script.js">`.
+- `src/script.js` toggles `.scrolled` on `body > header > div` on scroll; restructuring the header breaks this selector. Scroll events are coalesced with `requestAnimationFrame`. It is loaded as `<script type="module" src="src/script.js">`.
 - `assets/` uses root-absolute paths (e.g. `/assets/pfp.webp`) because Pages serves the repo root.
 
 ## Deploy
 
-- `.github/workflows/deploy.yml`: push to `main` (or manual dispatch) runs `npm ci` on Node 22, builds CSS with `npx tailwindcss -i ./src/input.css -o ./src/output.css`, then uploads the whole repo as the Pages artifact. Only `main` deploys.
+- `.github/workflows/deploy.yml`: push to `main` (or manual dispatch) runs `npm ci` on Node 22, builds CSS with `npx tailwindcss -i ./src/input.css -o ./src/output.css --minify`, stages only the runtime files (`index.html`, `assets/`, `src/output.css`, `src/script.js`, `src/icons.css`) into `_site/`, and uploads that as the Pages artifact. Only `main` deploys.
+- Do not widen the artifact back to `path: .`: that ships `node_modules/` (~70 MB) to the public site. `_site/` must mirror the repo-root layout so root-absolute `/assets/...` and `./src/...` paths keep resolving.
 
 ## Conventions
 

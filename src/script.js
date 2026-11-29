@@ -1,12 +1,23 @@
 const navbar = document.querySelector("body > header > div");
 
-const updateNavbar = () => {
-  const isScrolled = window.scrollY > 25;
+let frame = 0;
 
-  navbar.classList.toggle("scrolled", isScrolled);
+const updateNavbar = () => {
+  frame = 0;
+
+  if (!navbar) return;
+
+  navbar.classList.toggle("scrolled", window.scrollY > 25);
 };
 
-window.addEventListener("scroll", updateNavbar, {
+// Coalesce scroll events into one update per frame.
+const onScroll = () => {
+  if (frame) return;
+
+  frame = requestAnimationFrame(updateNavbar);
+};
+
+window.addEventListener("scroll", onScroll, {
   passive: true,
 });
 

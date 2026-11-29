@@ -153,3 +153,4 @@ vite.config.ts.timestamp-*
 
 # Generated files
 src/output.css
+_site/
