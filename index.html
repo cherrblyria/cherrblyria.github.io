@@ -66,7 +66,7 @@
       class="pointer-events-none fixed top-0 right-0 left-0 z-1000 px-5 pt-5 md:px-[8%]"
     >
       <div
-        class="border-edge bg-surface pointer-events-auto mx-auto grid w-[80%] max-w-[90%] grid-cols-2 items-center gap-1 overflow-hidden rounded-full border-2 p-2 pl-4.5 transition-[background-color,box-shadow,padding,gap] duration-300 ease-in-out will-change-[backdrop-filter] motion-reduce:transition-none md:grid-cols-[1fr_auto_1fr] md:gap-6 md:p-4 md:pl-6.5 xl:max-w-7xl"
+        class="border-edge bg-surface pointer-events-auto mx-auto grid w-[90%] max-w-[90%] grid-cols-2 items-center gap-1 overflow-hidden rounded-full border-2 p-2 pl-4.5 transition-[background-color,box-shadow,padding,gap] duration-300 ease-in-out will-change-[backdrop-filter] motion-reduce:transition-none md:grid-cols-[1fr_auto_1fr] md:gap-6 md:p-4 md:pl-6.5 xl:w-[80%] xl:max-w-7xl"
       >
         <a
           href="#top"
@@ -76,11 +76,13 @@
         </a>
 
         <nav
-          class="font-fraunces hidden space-x-6 text-lg font-medium text-shadow-md md:flex"
+          class="font-fraunces hidden space-x-2 text-base font-medium text-shadow-md md:flex lg:space-x-4 lg:text-lg xl:space-x-6"
         >
           <a href="#about" class="hover:underline">about</a>
           <span class="text-ink-soft font-light select-none">|</span>
           <a href="#projects" class="hover:underline">projects</a>
+          <span class="text-ink-soft font-light select-none">|</span>
+          <a href="#contribution" class="hover:underline">contrib</a>
           <span class="text-ink-soft font-light select-none">|</span>
           <a href="#stack" class="hover:underline">stack</a>
           <span class="text-ink-soft font-light select-none">|</span>
@@ -164,6 +166,21 @@
               </p>
               <p class="text-ink-card mt-2 md:text-xl lg:text-base xl:text-xl">
                 Things I've built, used, or just <i>vibe coded</i>.
+              </p>
+            </a>
+          </div>
+          <div
+            class="border-edge bg-surface/75 flex items-center justify-center rounded-3xl border-2 p-6 text-center text-pretty backdrop-blur-xs transition delay-10 duration-300 ease-in-out hover:-translate-y-1 hover:scale-105 hover:shadow-lg motion-reduce:transition-none sm:col-span-2 md:p-8 md:text-balance lg:p-5 xl:p-8"
+          >
+            <a href="#contribution">
+              <p
+                class="font-fraunces text-lg font-medium md:text-2xl lg:text-xl xl:text-2xl"
+              >
+                Things I contribute
+              </p>
+              <p class="text-ink-card mt-2 md:text-xl lg:text-base xl:text-xl">
+                Thai translation for
+                <i class="font-playfair-display">Noctalia V5</i>.
               </p>
             </a>
           </div>
@@ -491,6 +508,60 @@
             <span class="border-edge rounded-full border px-3 py-1 text-xs"
               >archived</span
             >
+          </div>
+        </a>
+      </section>
+
+      <section
+        id="contribution"
+        class="grid scroll-mt-18 grid-cols-1 gap-4 md:scroll-mt-20 md:gap-5"
+      >
+        <div class="section-reveal col-span-full flex flex-col gap-1 px-1">
+          <h2 class="font-fraunces text-3xl md:text-4xl">
+            Things I
+            <span
+              class="text-accent hover:text-shadow-accent font-playfair-display pointer-events-auto font-black italic transition-normal duration-750 ease-in-out hover:text-shadow-lg motion-reduce:transition-none"
+              >contribute</span
+            >
+          </h2>
+          <p
+            class="font-dm-sans text-sm font-medium text-indigo-400 md:text-base dark:text-indigo-300"
+          >
+            Open-source work, mostly translations.
+          </p>
+        </div>
+        <a
+          href="https://github.com/noctalia-dev/noctalia/tree/main"
+          class="section-reveal border-edge bg-surface/75 flex flex-col justify-between rounded-3xl border-2 p-6 backdrop-blur-xs transition delay-10 duration-300 ease-in-out hover:-translate-y-1 hover:scale-103 hover:shadow-lg motion-reduce:transition-none md:p-10 xl:p-14"
+        >
+          <div class="max-w-[65ch]">
+            <p
+              class="font-fraunces flex items-center gap-2 text-2xl md:text-3xl"
+            >
+              <img
+                src="/assets/noctalia.svg"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                class="size-8 shrink-0"
+              />
+              Noctalia V5 <span class="text-accent">↗</span>
+            </p>
+            <p class="mt-3 text-lg md:text-xl">
+              Thai translation maintainer for Noctalia V5, a native Wayland
+              desktop shell.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="border-edge rounded-full border px-3 py-1 text-xs"
+                >Thai</span
+              >
+              <span class="border-edge rounded-full border px-3 py-1 text-xs"
+                >Translation</span
+              >
+              <span class="border-edge rounded-full border px-3 py-1 text-xs"
+                >Maintainer</span
+              >
+            </div>
           </div>
         </a>
       </section>
