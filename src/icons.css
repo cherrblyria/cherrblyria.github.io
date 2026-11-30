@@ -87,6 +87,22 @@ span[class*="fi-brands-"]:before {
   content: "\f26d";
 }
 
+.fi-rr-pause:before {
+  content: "\ee85";
+}
+
+.fi-rr-play:before {
+  content: "\ef70";
+}
+
+.fi-rr-angle-left:before {
+  content: "\e09f";
+}
+
+.fi-rr-angle-right:before {
+  content: "\e0a0";
+}
+
 .fi-rr-envelope:before {
   content: "\e785";
 }

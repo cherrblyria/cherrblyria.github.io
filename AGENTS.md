@@ -28,10 +28,10 @@ npm run format              # Prettier --write . (whole repo)
 
 ## Layout / Behavior
 
-- `index.html` is the whole page: `#home`, `#about`, `#projects`, `#stack`, `#contact` anchor sections.
+- `index.html` is the whole page: `#home`, `#about`, `#projects`, `#contribution`, `#stack`, `#contact` anchor sections.
 - `src/script.js` toggles `.scrolled` on `body > header > div` on scroll; restructuring the header breaks this selector. Scroll events are coalesced with `requestAnimationFrame`, and the dust field is paused while the tab is hidden. It is loaded as `<script type="module" src="src/script.js">`.
 - `.section-reveal` animations use CSS view timelines on cards, not the anchor `<section>` itself; moving the animation to the section makes the scroll landing point disagree with what is drawn.
-- Haruka screenshots are `button[data-lightbox]` cards inside a fanned deck; `src/script.js` opens `#screenshot-lightbox` with the clicked image and closes on backdrop click. The haruka card uses an absolute inset overlay link behind `pointer-events-none` content so the fan buttons stay clickable.
+- Haruka, AngelArch, and Midnight Bloom share a rotating featured slot in `#projects`: one card shows the large fanned screenshot deck while the other two stay compact. `src/script.js` runs a 30s `requestAnimationFrame` clock that fills the bar at the bottom of the featured card and switches cards when it reaches 100%; the bar freezes (and resumes from the same point) on hover, focus, an open lightbox, a hidden tab, and while the section is offscreen. The switch itself is a FLIP morph; the header controls step previous/next and pause/resume. Each card uses an absolute inset overlay link behind `pointer-events-none` content so the fan buttons stay clickable, and those buttons open `#screenshot-lightbox`, which closes on backdrop click.
 - Keep the navbar transitions limited to cheap properties: `backdrop-filter` snaps rather than eases, because animating it forces compositor work on every frame. `.wmu` stretches into the navbar's padding when unscrolled, then eases `font-size` along with `margin-right`, `margin-top`, `margin-bottom`, and `padding` as it returns to the compact navbar, so its text and pill radius shrink smoothly (at the cost of layout work on that one button). `src/dust.css` keeps a static glow on each particle and animates only `transform` and `opacity`; reintroducing animated `box-shadow` will repaint all 80 particles every frame.
 - `assets/` uses root-absolute paths (e.g. `/assets/pfp.webp`) because Pages serves the repo root.
 

@@ -42,7 +42,7 @@
   @apply my-0.5 mr-0.5 p-1 text-sm;
 }
 
-/* Fanned screenshot deck inside the haruka card. All cards share a pivot
+/* Fanned screenshot deck inside a featured project card. All cards share a pivot
    well below the deck, so equal angle steps produce an even arc; hovering
    only has to lift the card. */
 .shot-card {
@@ -68,6 +68,79 @@
 @media (prefers-reduced-motion: reduce) {
   .shot-card {
     transition: none;
+  }
+}
+
+/* The three featured projects share one grid: one expanded card and two
+   compact cards. JS rotates the expanded slot and animates the cards with
+   FLIP; CSS only owns the resting layout. */
+.project-slot {
+  @apply relative flex min-w-0;
+  order: 2;
+  z-index: 1;
+}
+
+.project-slot[data-featured="true"] {
+  @apply sm:col-span-2 lg:col-span-4 lg:row-span-2;
+  order: 1;
+  z-index: 2;
+}
+
+.project-slot[data-featured="false"] {
+  @apply lg:col-span-2;
+}
+
+.project-static {
+  order: 4;
+}
+
+.project-card {
+  @apply border-edge bg-surface/75 relative isolate flex min-h-52 flex-1 flex-col justify-between rounded-3xl border-2 p-6 backdrop-blur-xs transition delay-10 duration-300 ease-in-out hover:-translate-y-1 hover:scale-103 hover:shadow-lg motion-reduce:transition-none md:p-8;
+}
+
+.project-card.is-flipping {
+  will-change: transform;
+}
+
+/* The bar sits on the featured card only; JS scales the fill from 0 to 1 as
+   the 30s rotation window elapses, freezing whenever the clock is paused. */
+.rotation-progress {
+  display: none;
+}
+
+.project-slot[data-featured="true"] .rotation-progress {
+  display: block;
+}
+
+.rotation-progress-fill {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.project-deck {
+  display: none;
+}
+
+.project-slot[data-featured="true"] .project-deck {
+  display: block;
+  animation: deck-in 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes deck-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-slot[data-featured="true"] .project-deck {
+    animation: none;
   }
 }
 

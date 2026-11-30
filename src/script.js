@@ -114,7 +114,7 @@ if (cursorGlow) {
   });
 }
 
-// The fanned haruka screenshots open their full-size image in a modal.
+// The fanned project screenshots open their full-size image in a modal.
 const lightbox = document.querySelector("#screenshot-lightbox");
 const lightboxImage = lightbox?.querySelector("img");
 const lightboxCaption = lightbox?.querySelector("figcaption span");
@@ -134,3 +134,261 @@ for (const card of document.querySelectorAll("[data-lightbox]")) {
 lightbox?.addEventListener("click", (event) => {
   if (event.target === lightbox) lightbox.close();
 });
+
+// Rotate one featured project through the large slot every 30 seconds.
+const projects = document.querySelector("#projects");
+const projectCards = [...document.querySelectorAll("[data-project-card]")];
+const projectSlots = projectCards.map((card) =>
+  card.closest("[data-project-slot]"),
+);
+const rotationControls = document.querySelector(
+  "[data-project-rotation-controls]",
+);
+const rotationToggle = document.querySelector("[data-project-rotation-toggle]");
+const rotationPrev = document.querySelector("[data-project-rotation-prev]");
+const rotationNext = document.querySelector("[data-project-rotation-next]");
+
+const ROTATION_MS = 30_000;
+const FLIP_MS = 700;
+
+let featured = 0;
+let rotationElapsed = 0;
+let rotationLastTick = 0;
+let rotationFrame = 0;
+let rotationPaused = reducedMotion.matches;
+let rotationInView = false;
+let rotationHovered = false;
+let rotationFocused = false;
+let rotationAnimating = false;
+
+const canRotate = () =>
+  !rotationPaused &&
+  !rotationHovered &&
+  !rotationFocused &&
+  rotationInView &&
+  !document.hidden &&
+  !lightbox?.open &&
+  !rotationAnimating;
+
+const setProgress = (value) => {
+  const fill = projectCards[featured]?.querySelector(
+    "[data-rotation-progress-fill]",
+  );
+
+  if (fill) fill.style.transform = `scaleX(${value})`;
+};
+
+const resetProgress = () => {
+  rotationElapsed = 0;
+  rotationLastTick = 0;
+
+  projectCards.forEach((card) => {
+    const fill = card.querySelector("[data-rotation-progress-fill]");
+    if (fill) fill.style.transform = "scaleX(0)";
+  });
+};
+
+// Accumulate only the time the rotation is actually allowed to run, so the
+// bar freezes with every pause and reaching the end triggers the next card.
+const rotationTick = (now) => {
+  rotationFrame = 0;
+
+  if (!canRotate()) {
+    rotationLastTick = 0;
+    return;
+  }
+
+  if (rotationLastTick) rotationElapsed += now - rotationLastTick;
+  rotationLastTick = now;
+
+  const progress = Math.min(rotationElapsed / ROTATION_MS, 1);
+  setProgress(progress);
+
+  if (progress >= 1) {
+    resetProgress();
+    rotateProjects(1);
+    return;
+  }
+
+  rotationFrame = requestAnimationFrame(rotationTick);
+};
+
+const syncRotation = () => {
+  if (!canRotate()) {
+    if (rotationFrame) cancelAnimationFrame(rotationFrame);
+
+    rotationFrame = 0;
+    rotationLastTick = 0;
+    return;
+  }
+
+  if (!rotationFrame) rotationFrame = requestAnimationFrame(rotationTick);
+};
+
+const updateRotationToggle = () => {
+  if (!rotationToggle) return;
+
+  const icon = rotationToggle.querySelector("i");
+  const label = rotationPaused
+    ? "Resume project rotation"
+    : "Pause project rotation";
+
+  rotationToggle.setAttribute("aria-pressed", String(rotationPaused));
+  rotationToggle.setAttribute("aria-label", label);
+  rotationToggle.title = label;
+
+  if (!icon) return;
+
+  icon.classList.toggle("fi-rr-pause", !rotationPaused);
+  icon.classList.toggle("fi-rr-play", rotationPaused);
+};
+
+const clearFlip = (card) => {
+  card.classList.remove("is-flipping");
+  card.style.removeProperty("transform");
+  card.style.removeProperty("transition");
+  card.style.removeProperty("transform-origin");
+  card.style.removeProperty("will-change");
+};
+
+const animateFlip = (before) => {
+  const after = projectCards.map((card) => card.getBoundingClientRect());
+
+  projectCards.forEach((card, index) => {
+    const start = before[index];
+    const end = after[index];
+    const dx = start.left - end.left;
+    const dy = start.top - end.top;
+    const sx = end.width ? start.width / end.width : 1;
+    const sy = end.height ? start.height / end.height : 1;
+
+    card.classList.add("is-flipping");
+    card.style.transformOrigin = "top left";
+    card.style.transition = "none";
+    card.style.transform = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+  });
+
+  // Commit the inverse transform before easing every card back to identity.
+  void projects.offsetWidth;
+
+  projectCards.forEach((card) => {
+    card.style.transition = `transform ${FLIP_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+    card.style.transform = "none";
+  });
+
+  window.setTimeout(() => {
+    projectCards.forEach(clearFlip);
+    rotationAnimating = false;
+    syncRotation();
+  }, FLIP_MS + 50);
+};
+
+const setProjectOrder = () => {
+  projectSlots.forEach((slot, index) => {
+    if (!slot) return;
+
+    slot.style.order = String(
+      ((index - featured + projectSlots.length) % projectSlots.length) + 1,
+    );
+    slot.dataset.featured = String(index === featured);
+  });
+};
+
+const rotateProjects = (direction = 1) => {
+  if (rotationAnimating || projectCards.length < 2) {
+    syncRotation();
+    return;
+  }
+
+  const before = projectCards.map((card) => card.getBoundingClientRect());
+  featured = (featured + direction + projectCards.length) % projectCards.length;
+  resetProgress();
+  setProjectOrder();
+
+  if (reducedMotion.matches) {
+    syncRotation();
+    return;
+  }
+
+  rotationAnimating = true;
+  animateFlip(before);
+  syncRotation();
+};
+
+if (projects && projectCards.length && projectSlots.every(Boolean)) {
+  setProjectOrder();
+  updateRotationToggle();
+  rotationControls?.removeAttribute("hidden");
+
+  rotationToggle?.addEventListener("click", () => {
+    rotationPaused = !rotationPaused;
+    updateRotationToggle();
+    syncRotation();
+  });
+
+  rotationPrev?.addEventListener("click", () => rotateProjects(-1));
+  rotationNext?.addEventListener("click", () => rotateProjects(1));
+
+  if (finePointer.matches) {
+    projectSlots.forEach((slot) => {
+      slot.addEventListener("pointerenter", () => {
+        rotationHovered = true;
+        syncRotation();
+      });
+      slot.addEventListener("pointerleave", () => {
+        rotationHovered = false;
+        syncRotation();
+      });
+    });
+  }
+
+  projectSlots.forEach((slot) => {
+    slot.addEventListener("focusin", () => {
+      rotationFocused = true;
+      syncRotation();
+    });
+    slot.addEventListener("focusout", (event) => {
+      if (slot.contains(event.relatedTarget)) return;
+
+      rotationFocused = false;
+      syncRotation();
+    });
+  });
+
+  document.addEventListener("visibilitychange", syncRotation);
+  lightbox?.addEventListener("close", syncRotation);
+
+  reducedMotion.addEventListener("change", (event) => {
+    if (event.matches) {
+      rotationPaused = true;
+      updateRotationToggle();
+      projectCards.forEach(clearFlip);
+      rotationAnimating = false;
+    }
+
+    syncRotation();
+  });
+
+  window.addEventListener("resize", () => {
+    if (!rotationAnimating) return;
+
+    projectCards.forEach(clearFlip);
+    rotationAnimating = false;
+    syncRotation();
+  });
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        rotationInView = entry.isIntersecting;
+        syncRotation();
+      },
+      { threshold: 0.05 },
+    );
+
+    observer.observe(projects);
+  } else {
+    rotationInView = true;
+    syncRotation();
+  }
+}
