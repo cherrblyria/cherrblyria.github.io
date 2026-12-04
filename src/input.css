@@ -103,9 +103,12 @@
 }
 
 /* The bar sits on the featured card only; JS scales the fill from 0 to 1 as
-   the 30s rotation window elapses, freezing whenever the clock is paused. */
+   the 15s rotation window elapses, freezing whenever the clock is paused.
+   The wrapper spans the card so its own radius clips the bar to the same
+   rounded corners as the card, without clipping the fanned screenshots. */
 .rotation-progress {
   display: none;
+  border-radius: calc(var(--radius-3xl) - 2px);
 }
 
 .project-slot[data-featured="true"] .rotation-progress {

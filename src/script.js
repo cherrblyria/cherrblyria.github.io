@@ -148,7 +148,7 @@ const rotationToggle = document.querySelector("[data-project-rotation-toggle]");
 const rotationPrev = document.querySelector("[data-project-rotation-prev]");
 const rotationNext = document.querySelector("[data-project-rotation-next]");
 
-const ROTATION_MS = 30_000;
+const ROTATION_MS = 15_000;
 const FLIP_MS = 700;
 
 let featured = 0;

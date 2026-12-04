@@ -351,13 +351,15 @@
               class="absolute inset-0 z-0 rounded-3xl"
             ></a>
             <div
-              class="rotation-progress bg-edge/40 pointer-events-none absolute inset-x-0 bottom-0 z-20 h-1 overflow-hidden rounded-b-3xl"
+              class="rotation-progress pointer-events-none absolute inset-0 z-20 overflow-hidden"
               aria-hidden="true"
             >
-              <div
-                data-rotation-progress-fill
-                class="rotation-progress-fill bg-accent h-full w-full"
-              ></div>
+              <div class="bg-edge/40 absolute inset-x-0 bottom-0 h-1">
+                <div
+                  data-rotation-progress-fill
+                  class="rotation-progress-fill bg-accent h-full w-full"
+                ></div>
+              </div>
             </div>
             <div class="pointer-events-none relative z-10">
               <p
@@ -463,13 +465,15 @@
               class="absolute inset-0 z-0 rounded-3xl"
             ></a>
             <div
-              class="rotation-progress bg-edge/40 pointer-events-none absolute inset-x-0 bottom-0 z-20 h-1 overflow-hidden rounded-b-3xl"
+              class="rotation-progress pointer-events-none absolute inset-0 z-20 overflow-hidden"
               aria-hidden="true"
             >
-              <div
-                data-rotation-progress-fill
-                class="rotation-progress-fill bg-accent h-full w-full"
-              ></div>
+              <div class="bg-edge/40 absolute inset-x-0 bottom-0 h-1">
+                <div
+                  data-rotation-progress-fill
+                  class="rotation-progress-fill bg-accent h-full w-full"
+                ></div>
+              </div>
             </div>
             <div class="pointer-events-none relative z-10">
               <p
@@ -577,13 +581,15 @@
               class="absolute inset-0 z-0 rounded-3xl"
             ></a>
             <div
-              class="rotation-progress bg-edge/40 pointer-events-none absolute inset-x-0 bottom-0 z-20 h-1 overflow-hidden rounded-b-3xl"
+              class="rotation-progress pointer-events-none absolute inset-0 z-20 overflow-hidden"
               aria-hidden="true"
             >
-              <div
-                data-rotation-progress-fill
-                class="rotation-progress-fill bg-accent h-full w-full"
-              ></div>
+              <div class="bg-edge/40 absolute inset-x-0 bottom-0 h-1">
+                <div
+                  data-rotation-progress-fill
+                  class="rotation-progress-fill bg-accent h-full w-full"
+                ></div>
+              </div>
             </div>
             <div class="pointer-events-none relative z-10">
               <p
@@ -759,20 +765,31 @@
         </div>
         <a
           href="https://github.com/noctalia-dev/noctalia/tree/main"
-          class="section-reveal border-edge bg-surface/75 flex flex-col justify-between rounded-3xl border-2 p-6 backdrop-blur-xs transition delay-10 duration-300 ease-in-out hover:-translate-y-1 hover:scale-103 hover:shadow-lg motion-reduce:transition-none md:p-10 xl:p-14"
+          class="section-reveal border-edge bg-surface/75 relative isolate flex flex-col justify-between rounded-3xl border-2 p-6 backdrop-blur-xs transition delay-10 duration-300 ease-in-out hover:-translate-y-1 hover:scale-103 hover:shadow-lg motion-reduce:transition-none md:min-h-72 md:p-10 xl:min-h-80 xl:p-14"
         >
-          <div class="max-w-[65ch]">
+          <div class="max-w-[65ch] md:pl-64 xl:pl-76">
             <p
               class="font-fraunces flex items-center gap-2 text-2xl md:text-3xl"
             >
-              <img
-                src="/assets/noctalia.svg"
-                alt=""
-                loading="lazy"
-                decoding="async"
-                class="size-8 shrink-0"
-              />
-              Noctalia V5 <span class="text-accent">↗</span>
+              <span
+                class="relative inline-flex size-8 shrink-0 items-center justify-center md:absolute md:top-12 md:left-10 md:aspect-square md:h-[calc(100%-6rem)] md:w-auto xl:left-14"
+              >
+                <img
+                  src="/assets/thai-flag.svg"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  class="border-edge/50 absolute inset-0 size-full rounded-lg border object-cover shadow-md md:rounded-2xl"
+                />
+                <img
+                  src="/assets/noctalia.svg"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  class="relative z-10 size-full"
+                />
+              </span>
+              <span>Noctalia V5 <span class="text-accent">↗</span></span>
             </p>
             <p class="text-ink-card mt-3 text-sm md:text-base">
               Thai translation maintainer for Noctalia V5, a native Wayland
