@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Personal portfolio for `cherrblyria.github.io`: static HTML/CSS/JS, no framework/bundler/tests/lint/typecheck. GitHub Pages deploys the repo root.
+Personal portfolio for `cherrblyria.github.io`: static HTML/CSS/JS, no framework/bundler/tests/lint/typecheck. Deployed to GitHub Pages from a staged `_site/` artifact (repo-root layout).
 
 ## Commands
 
@@ -12,9 +12,9 @@ npx tailwindcss -i ./src/input.css -o ./src/output.css --minify   # CI-equivalen
 npm run format              # Prettier --write . (whole repo)
 ```
 
-- `npm run dev` has no CSS watcher: `live-server` auto-reloads on file changes, but CSS only updates after `npm run css`. It uses `--no-browser`; open `http://localhost:3000/`.
-- Serve the repo root; opening `index.html` via `file://` breaks root-absolute `/assets/...` paths and the module script.
-- `.prettierrc` only enables `prettier-plugin-tailwindcss`; there is no `tailwind.config.*` or `.prettierignore`, so `npm run format` rewrites the whole repo, including docs.
+- `npm run dev` runs `css` then `serve` concurrently (no CSS watcher). `live-server` reloads on file changes, but CSS only updates after rerunning `npm run css`. It uses `--no-browser`; open `http://localhost:3000/`.
+- Serve the repo root (`file://` breaks root-absolute `/assets/...` paths and the module script). If `src/output.css` is missing, build CSS first or the page will look unstyled.
+- `.prettierrc` only enables `prettier-plugin-tailwindcss`; there is no `tailwind.config.*` or `.prettierignore`, so `npm run format` rewrites the whole repo (including docs; and `src/output.css` if present).
 - No test/lint/typecheck. Verify by building CSS, loading the page, and checking the browser console.
 
 ## Generated CSS / Tailwind v4
@@ -37,8 +37,8 @@ npm run format              # Prettier --write . (whole repo)
 
 ## Deploy
 
-- `.github/workflows/deploy.yml`: push to `main` (or manual dispatch) runs `npm ci` on Node 22, builds CSS with `npx tailwindcss -i ./src/input.css -o ./src/output.css --minify`, stages only the runtime files (`index.html`, `assets/`, `src/output.css`, `src/script.js`, `src/icons.css`) into `_site/`, and uploads that as the Pages artifact. Only `main` deploys.
-- Do not widen the artifact back to `path: .`: that ships `node_modules/` (~70 MB) to the public site. `_site/` must mirror the repo-root layout so root-absolute `/assets/...` and `./src/...` paths keep resolving.
+- `.github/workflows/deploy.yml` (push to `main` / manual): `npm ci` on Node 22, minified Tailwind build, then stages only runtime files into `_site/` (`index.html`, `assets/`, `src/output.css`, `src/script.js`, `src/icons.css`) and uploads that as the Pages artifact.
+- Do not widen the artifact to `path: .` (ships `node_modules/`). `_site/` must keep the repo-root layout so root-absolute `/assets/...` and `./src/...` paths resolve. Adding a new runtime file under `src/` means updating the stage step.
 
 ## Conventions
 
