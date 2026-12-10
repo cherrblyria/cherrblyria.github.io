@@ -94,8 +94,30 @@
   order: 4;
 }
 
+/* Shared chrome for the bordered glass cards. Padding, min-height and grid
+   placement stay in the HTML so each card can differ without a new class. */
+.card {
+  @apply border-edge bg-surface/75 flex flex-col justify-between rounded-3xl border-2 backdrop-blur-xs transition delay-10 duration-300 ease-in-out hover:-translate-y-1 hover:scale-103 hover:shadow-lg motion-reduce:transition-none;
+}
+
+/* Small label chip used for links and tech tags. */
+.tag {
+  @apply border-edge rounded-full border px-3 py-1 text-xs;
+}
+
+/* Italic serif accent word inside section headings. */
+.accent-word {
+  @apply text-accent hover:text-shadow-accent font-playfair-display pointer-events-auto font-black italic transition-normal duration-750 ease-in-out hover:text-shadow-lg motion-reduce:transition-none;
+}
+
+/* Round icon-only control (project rotation prev/next/pause). */
+.icon-button {
+  @apply border-edge text-ink-soft hover:text-ink hover:border-accent focus-visible:ring-accent inline-flex size-8 items-center justify-center rounded-full border transition-colors focus-visible:ring-2 focus-visible:outline-none;
+}
+
+/* Featured cards add stacking and grow behaviour on top of .card. */
 .project-card {
-  @apply border-edge bg-surface/75 relative isolate flex min-h-52 flex-1 flex-col justify-between rounded-3xl border-2 p-6 backdrop-blur-xs transition delay-10 duration-300 ease-in-out hover:-translate-y-1 hover:scale-103 hover:shadow-lg motion-reduce:transition-none md:p-8;
+  @apply relative isolate min-h-52 flex-1 p-6 md:p-8;
 }
 
 .project-card.is-flipping {
