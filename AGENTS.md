@@ -40,7 +40,7 @@ npm run format              # Prettier --write . (whole repo)
 ## Deploy
 
 - `.github/workflows/deploy.yml` (push to `main` / manual): `npm ci` on Node 22, minified Tailwind build, then stages only runtime files into `_site/` (`index.html`, `assets/`, `src/output.css`, `src/script.js`, `src/icons.css`) and uploads that as the Pages artifact.
-- Do not widen the artifact to `path: .` (ships `node_modules/`). `_site/` must keep the repo-root layout so root-absolute `/assets/...` and `./src/...` paths resolve. Adding a new runtime file under `src/` means updating the stage step.
+- Do not widen the artifact to `path: .` (ships `node_modules/`). `_site/` must keep the repo-root layout so root-absolute `/assets/...` and `./src/...` paths resolve. Only those three `src/` files are staged: `dust.css`/`cursor-glow.css` are compiled into `output.css` via `input.css` imports, while `icons.css` is served as-is. Adding a new runtime file under `src/` means updating the stage step.
 
 ## Conventions
 
