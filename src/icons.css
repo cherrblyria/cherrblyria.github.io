@@ -111,10 +111,6 @@ span[class*="fi-brands-"]:before {
   content: "\e965";
 }
 
-.fi-brands-instagram:before {
-  content: "\eb22";
-}
-
 .fi-brands-discord:before {
   content: "\e6b9";
 }

@@ -1,13 +1,95 @@
 const navbar = document.querySelector("body > header > div");
+const navLinks = [...document.querySelectorAll("[data-nav-section]")];
+const navSections = navLinks
+  .map((link) => document.getElementById(link.dataset.navSection))
+  .filter(Boolean);
+const navIndicator = document.querySelector(".site-nav-underline");
+const desktopNav = window.matchMedia("(min-width: 48rem)");
 
 let frame = 0;
+let navRevealTimer = 0;
+let navNeedsMeasure = false;
+let currentNavLink = null;
+
+const NAV_REVEAL_DELAY = 320;
+
+// The desktop nav marks the current section with one shared underline. Both
+// its offset and width are measured from the active link so the two words
+// animate into each other instead of the underline fading out and back in.
+const moveNavIndicator = (link, remeasure) => {
+  if (!navIndicator || !desktopNav.matches) return;
+  if (!remeasure && link === currentNavLink) return;
+
+  currentNavLink = link;
+  navIndicator.style.setProperty("--nav-underline-x", `${link.offsetLeft}px`);
+  navIndicator.style.setProperty("--nav-underline-w", `${link.offsetWidth}px`);
+  navIndicator.classList.add("is-positioned");
+};
+
+const setCurrentSection = (remeasure = false) => {
+  if (!navSections.length) return;
+
+  // Treat the section crossing the top quarter of the viewport as current.
+  // Default to the first link so the condensed bar is never fully collapsed.
+  const probe =
+    (navbar?.getBoundingClientRect().bottom ?? 0) + window.innerHeight * 0.25;
+  let current = navSections[0];
+
+  for (const section of navSections) {
+    if (section.getBoundingClientRect().top <= probe) current = section;
+  }
+
+  // Short final sections may never reach the probe, so pin the last one at
+  // the bottom of the page.
+  if (
+    window.innerHeight + window.scrollY >=
+    document.documentElement.scrollHeight - 2
+  ) {
+    current = navSections[navSections.length - 1];
+  }
+
+  for (const link of navLinks) {
+    const active = link.dataset.navSection === current.id;
+    link.classList.toggle("is-current", active);
+
+    if (active) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  }
+
+  const activeLink = navLinks.find(
+    (link) => link.dataset.navSection === current.id,
+  );
+
+  if (activeLink) moveNavIndicator(activeLink, remeasure);
+};
 
 const updateNavbar = () => {
   frame = 0;
 
   if (!navbar) return;
 
-  navbar.classList.toggle("scrolled", window.scrollY > 25);
+  const scrolled = window.scrollY > 25;
+
+  navbar.classList.toggle("scrolled", scrolled);
+
+  if (!scrolled) {
+    window.clearTimeout(navRevealTimer);
+    navRevealTimer = 0;
+    navbar.classList.remove("nav-ready");
+  } else if (!navRevealTimer && !navbar.classList.contains("nav-ready")) {
+    // Wait for the wordmark to fold before the links appear; otherwise the
+    // bar has to fit the full title and the section nav at the same time.
+    navRevealTimer = window.setTimeout(() => {
+      navRevealTimer = 0;
+      navbar.classList.add("nav-ready");
+    }, NAV_REVEAL_DELAY);
+  }
+
+  setCurrentSection(navNeedsMeasure);
+  navNeedsMeasure = false;
 };
 
 // Coalesce scroll events into one update per frame.
@@ -21,7 +103,24 @@ window.addEventListener("scroll", onScroll, {
   passive: true,
 });
 
+// A resize changes the nav's layout, so force the underline to re-measure even
+// when the current section stays the same.
+window.addEventListener(
+  "resize",
+  () => {
+    navNeedsMeasure = true;
+    onScroll();
+  },
+  { passive: true },
+);
+
 updateNavbar();
+
+// Late webfont swaps change the label widths the underline is measured from.
+document.fonts?.ready.then(() => {
+  navNeedsMeasure = true;
+  onScroll();
+});
 
 const dust = document.querySelector(".dust");
 const tones = ["var(--dust-fine)", "var(--dust-soft)", "var(--dust-accent)"];

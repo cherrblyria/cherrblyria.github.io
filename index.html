@@ -6,7 +6,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Natnalinrat - Codeblyria</title>
+    <title>Natnalinrat - Scherrly</title>
     <meta
       name="description"
       content="Portfolio of Nutty (Cherrblyria), a Thai middle schooler into Linux ricing, NixOS, and small projects."
@@ -14,8 +14,8 @@
     <link rel="canonical" href="https://cherrblyria.github.io/" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Codeblyria" />
-    <meta property="og:title" content="Natnalinrat - Codeblyria" />
+    <meta property="og:site_name" content="Scherrly" />
+    <meta property="og:title" content="Natnalinrat - Scherrly" />
     <meta
       property="og:description"
       content="Portfolio of Nutty (Cherrblyria), a Thai middle schooler into Linux ricing, NixOS, and small projects."
@@ -66,34 +66,85 @@
       class="pointer-events-none fixed top-0 right-0 left-0 z-1000 px-5 pt-5 md:px-[8%]"
     >
       <div
-        class="border-edge bg-surface pointer-events-auto mx-auto grid w-[90%] max-w-[90%] grid-cols-2 items-center gap-1 overflow-hidden rounded-full border-2 p-2 pl-4.5 transition-[background-color,box-shadow,padding,gap] duration-300 ease-in-out will-change-[backdrop-filter] motion-reduce:transition-none md:grid-cols-[1fr_auto_1fr] md:gap-6 md:p-4 md:pl-6.5 xl:w-[80%] xl:max-w-7xl"
+        class="border-edge bg-surface pointer-events-auto mx-auto grid w-[90%] max-w-[90%] grid-cols-[auto_1fr_auto] items-center gap-1 overflow-hidden rounded-full border-2 p-2 pl-4.5 transition-[background-color,box-shadow,padding,gap] duration-300 ease-in-out will-change-[backdrop-filter] motion-reduce:transition-none md:grid-cols-[1fr_auto_1fr] md:gap-6 md:p-4 md:pl-6.5 xl:w-[80%] xl:max-w-7xl"
       >
         <a
           href="#top"
+          aria-label="Scherrly"
           class="font-playfair-display justify-self-start text-2xl font-black select-none text-shadow-md"
         >
-          Codeblyria
+          <span>S</span><span class="brand-tail"><span>cherrly</span></span>
         </a>
 
         <nav
-          class="font-fraunces hidden space-x-2 text-base font-medium text-shadow-md md:flex lg:space-x-4 lg:text-lg xl:space-x-6"
+          aria-label="Sections"
+          class="site-nav font-fraunces hidden items-center gap-1 justify-self-center text-sm font-medium text-shadow-md md:flex md:gap-2 md:text-base lg:gap-4 lg:text-lg xl:gap-6"
         >
-          <a href="#about" class="hover:underline">about</a>
-          <span class="text-ink-soft font-light select-none">|</span>
-          <a href="#projects" class="hover:underline">projects</a>
-          <span class="text-ink-soft font-light select-none">|</span>
-          <a href="#contribution" class="hover:underline">contrib</a>
-          <span class="text-ink-soft font-light select-none">|</span>
-          <a href="#stack" class="hover:underline">stack</a>
-          <span class="text-ink-soft font-light select-none">|</span>
-          <a href="#contact" class="hover:underline">contact</a>
+          <span class="site-nav-underline" aria-hidden="true"></span>
+          <a
+            href="#about"
+            data-nav-section="about"
+            aria-label="About"
+            class="site-nav-link hover:underline"
+          >
+            <span class="nav-long"><span>about</span></span>
+            <span class="nav-short"><span>a</span></span>
+          </a>
+          <span class="text-ink-soft font-light select-none" aria-hidden="true"
+            >|</span
+          >
+          <a
+            href="#projects"
+            data-nav-section="projects"
+            aria-label="Projects"
+            class="site-nav-link hover:underline"
+          >
+            <span class="nav-long"><span>projects</span></span>
+            <span class="nav-short"><span>p</span></span>
+          </a>
+          <span class="text-ink-soft font-light select-none" aria-hidden="true"
+            >|</span
+          >
+          <a
+            href="#contribution"
+            data-nav-section="contribution"
+            aria-label="Contributions"
+            class="site-nav-link hover:underline"
+          >
+            <span class="nav-long"><span>contrib</span></span>
+            <span class="nav-short"><span>c</span></span>
+          </a>
+          <span class="text-ink-soft font-light select-none" aria-hidden="true"
+            >|</span
+          >
+          <a
+            href="#stack"
+            data-nav-section="stack"
+            aria-label="Stack"
+            class="site-nav-link hover:underline"
+          >
+            <span class="nav-long"><span>stack</span></span>
+            <span class="nav-short"><span>s</span></span>
+          </a>
+          <span class="text-ink-soft font-light select-none" aria-hidden="true"
+            >|</span
+          >
+          <a
+            href="#profile"
+            data-nav-section="profile"
+            aria-label="Profile"
+            class="site-nav-link hover:underline"
+          >
+            <span class="nav-long"><span>profile</span></span>
+            <span class="nav-short"><span>p</span></span>
+          </a>
         </nav>
 
         <a
-          href="#contact"
-          class="wmu font-dm-sans bg-accent text-md text-on-accent -my-1 -mr-1 flex items-center self-stretch justify-self-end rounded-full p-1.5 text-nowrap shadow-md transition-[margin-right,margin-top,margin-bottom,padding,filter,font-size] duration-300 ease-in-out hover:brightness-110 active:brightness-110 motion-reduce:transition-none md:-my-2 md:-mr-2"
+          href="#profile"
+          class="wmu font-dm-sans bg-accent text-md text-on-accent col-start-3 -my-1 -mr-1 flex items-center self-stretch justify-self-end rounded-full p-1.5 text-nowrap shadow-md transition-[margin-right,margin-top,margin-bottom,padding,filter,font-size] duration-300 ease-in-out hover:brightness-110 active:brightness-110 motion-reduce:transition-none md:-my-2 md:-mr-2"
         >
-          wake me up
+          scare me
         </a>
       </div>
     </header>
@@ -199,14 +250,14 @@
           <div
             class="border-edge bg-surface/75 flex items-center justify-center rounded-3xl border-2 p-6 text-center text-pretty shadow backdrop-blur-xs transition delay-10 duration-300 ease-in-out hover:-translate-y-1 hover:scale-105 motion-reduce:transition-none md:p-8 md:text-balance lg:p-5 xl:p-8"
           >
-            <a href="#contact">
+            <a href="#profile">
               <p
                 class="font-fraunces text-lg font-medium md:text-2xl lg:text-xl xl:text-2xl"
               >
                 Find me here
               </p>
               <p class="text-ink-card mt-2 md:text-xl lg:text-base xl:text-xl">
-                Have something to tell me? Drop me a message
+                Want to see my actual profile? Here it is.
               </p>
             </a>
           </div>
@@ -873,8 +924,8 @@
       </section>
 
       <section
-        id="contact"
-        class="grid scroll-mt-18 grid-cols-1 gap-4 sm:grid-cols-2 md:scroll-mt-20 md:gap-5 lg:grid-cols-4"
+        id="profile"
+        class="grid scroll-mt-18 grid-cols-1 gap-4 sm:grid-cols-2 md:scroll-mt-20 md:gap-5"
       >
         <div class="section-reveal col-span-full flex flex-col gap-1 px-1">
           <h2 class="font-fraunces text-3xl md:text-4xl">
@@ -884,84 +935,57 @@
           <p
             class="font-dm-sans text-sm font-medium text-indigo-400 md:text-base dark:text-indigo-300"
           >
-            Have something to tell me? Drop me a message.
+            Want to see my actual profile? Here it is.
           </p>
         </div>
         <a
           href="https://github.com/cherrblyria"
-          class="card section-reveal min-h-40 p-5 md:p-6"
+          class="card profile-card section-reveal p-5 md:p-6"
         >
-          <div>
-            <p
-              class="font-fraunces flex items-center gap-2 text-xl md:text-2xl"
-            >
-              <i
-                class="fi fi-brands-github text-accent text-2xl leading-none"
-                aria-hidden="true"
-              ></i>
-              GitHub
-            </p>
-            <p class="text-ink-card mt-2 text-sm">
-              Where the repos (eventually) live.
-            </p>
-          </div>
-          <span class="tag mt-5 w-fit">cherrblyria ↗</span>
+          <p class="font-fraunces flex items-center gap-2 text-xl md:text-2xl">
+            <i
+              class="fi fi-brands-github text-accent text-2xl leading-none"
+              aria-hidden="true"
+            ></i>
+            GitHub
+          </p>
+          <span class="tag tag-lg ml-auto w-fit">cherrblyria ↗</span>
+        </a>
+        <div class="card profile-card section-reveal p-5 md:p-6">
+          <p class="font-fraunces flex items-center gap-2 text-xl md:text-2xl">
+            <i
+              class="fi fi-brands-discord text-accent text-2xl leading-none"
+              aria-hidden="true"
+            ></i>
+            Discord
+          </p>
+          <span class="tag tag-lg ml-auto w-fit">@cherrblyria</span>
+        </div>
+        <a
+          href="https://cherrblyria.readawrite.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="card profile-card section-reveal p-5 md:p-6"
+        >
+          <p class="font-fraunces flex items-center gap-2 text-xl md:text-2xl">
+            <span class="ra-mark text-accent" aria-hidden="true"></span>
+            ReadAWrite
+          </p>
+          <span class="tag tag-lg ml-auto w-fit">cherrblyria ↗</span>
         </a>
         <a
           href="mailto:cherrblyria@gmail.com"
-          class="card section-reveal min-h-40 p-5 md:p-6"
+          class="card profile-card section-reveal p-5 md:p-6"
         >
-          <div>
-            <p
-              class="font-fraunces flex items-center gap-2 text-xl md:text-2xl"
-            >
-              <i
-                class="fi fi-rr-envelope text-accent text-2xl leading-none"
-                aria-hidden="true"
-              ></i>
-              Email
-            </p>
-            <p class="text-ink-card mt-2 text-sm">The old reliable inbox.</p>
-          </div>
-          <span class="tag mt-5 w-fit">cherrblyria@gmail.com ↗</span>
+          <p class="font-fraunces flex items-center gap-2 text-xl md:text-2xl">
+            <i
+              class="fi fi-rr-envelope text-accent text-2xl leading-none"
+              aria-hidden="true"
+            ></i>
+            Email
+          </p>
+          <span class="tag tag-lg ml-auto w-fit">cherrblyria@gmail.com ↗</span>
         </a>
-        <a
-          href="https://instagram.com/cherrblyria"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="card section-reveal min-h-40 p-5 md:p-6"
-        >
-          <div>
-            <p
-              class="font-fraunces flex items-center gap-2 text-xl md:text-2xl"
-            >
-              <i
-                class="fi fi-brands-instagram text-accent text-2xl leading-none"
-                aria-hidden="true"
-              ></i>
-              Instagram
-            </p>
-            <p class="text-ink-card mt-2 text-sm">
-              Private account — I may not accept DMs.
-            </p>
-          </div>
-          <span class="tag mt-5 w-fit">@cherrblyria ↗</span>
-        </a>
-        <div class="card section-reveal min-h-40 p-5 md:p-6">
-          <div>
-            <p
-              class="font-fraunces flex items-center gap-2 text-xl md:text-2xl"
-            >
-              <i
-                class="fi fi-brands-discord text-accent text-2xl leading-none"
-                aria-hidden="true"
-              ></i>
-              Discord
-            </p>
-            <p class="text-ink-card mt-2 text-sm">Say hi on Discord.</p>
-          </div>
-          <span class="tag mt-5 w-fit">@cherrblyria</span>
-        </div>
       </section>
     </main>
 
@@ -979,8 +1003,8 @@
       </div>
       <div class="flex flex-col items-end gap-2 md:contents">
         <p class="text-right text-nowrap">
-          Made with &#x1F90D; by
-          <a href="https://github.com/cherrblyria">Cherr</a> &amp;
+          &#x1F3A8; by <a href="https://github.com/cherrblyria">Cherr</a> &amp;
+          &#x1F469;&#x200D;&#x1F4BB; by
           <a href="https://opencode.ai">Opencode</a>
         </p>
         <a href="#top"> back to top ↑ </a>

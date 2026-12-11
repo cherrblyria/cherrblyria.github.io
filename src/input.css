@@ -42,6 +42,154 @@
   @apply my-0.5 mr-0.5 p-1 text-sm;
 }
 
+/* Navbar wordmark: on phones the trailing letters fold away as the bar
+   condenses, leaving the "S" initial; desktop keeps the full name. The grid
+   track collapses to 0fr so the title's layout width shrinks along with the
+   visible text; clip-path trims the overflowing letters horizontally without
+   clipping their shadow vertically. */
+.brand-tail {
+  display: inline-grid;
+  grid-template-columns: 1fr;
+  clip-path: inset(-0.5em 0 -0.5em 0);
+  transition:
+    grid-template-columns 300ms ease-in-out,
+    clip-path 300ms ease-in-out,
+    opacity 200ms ease-in-out;
+}
+
+.brand-tail > span {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 47.99rem) {
+  .scrolled .brand-tail {
+    grid-template-columns: 0fr;
+    clip-path: inset(-0.5em 100% -0.5em 0);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-tail {
+    transition: none;
+  }
+}
+
+/* Mobile section nav: the condensed bar collapses every section to its
+   initial and keeps only the section in view fully expanded. Desktop always
+   shows the full labels. */
+.site-nav .nav-short {
+  display: none;
+}
+
+@media (max-width: 47.99rem) {
+  .nav-ready .site-nav {
+    display: flex;
+    animation: nav-fade-in 200ms ease-out both;
+  }
+
+  /* Same grid-track fold as the wordmark: the label's track eases between
+     0fr and 1fr so the long and short labels morph into each other instead
+     of swapping instantly. clip-path trims the overflowing glyphs at the
+     animated width (mirroring .brand-tail) so the underline, which is
+     painted under the full text run, is revealed with the word. */
+  .site-nav .nav-long,
+  .site-nav .nav-short {
+    display: inline-grid;
+    grid-template-columns: 0fr;
+    clip-path: inset(-0.5em 100% -0.5em 0);
+    transition:
+      grid-template-columns 220ms ease-in-out,
+      clip-path 220ms ease-in-out,
+      opacity 140ms ease-out;
+  }
+
+  .site-nav .nav-short {
+    grid-template-columns: 1fr;
+    clip-path: inset(-0.5em 0 -0.5em 0);
+  }
+
+  .site-nav .nav-long > span,
+  .site-nav .nav-short > span {
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  .site-nav-link.is-current .nav-long {
+    grid-template-columns: 1fr;
+    clip-path: inset(-0.5em 0 -0.5em 0);
+  }
+
+  .site-nav-link.is-current .nav-long > span {
+    @apply decoration-accent underline decoration-2 underline-offset-2;
+  }
+
+  .site-nav-link.is-current .nav-short {
+    grid-template-columns: 0fr;
+    clip-path: inset(-0.5em 100% -0.5em 0);
+    opacity: 0;
+  }
+}
+
+@keyframes nav-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* On tablets and up the nav is always visible, so the current section is
+   marked by one shared underline that slides between the words. Position and
+   width come from src/script.js as custom properties; the first measurement
+   lands before .is-positioned is added, so it does not slide in from the left
+   on load. */
+.site-nav-underline {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .site-nav {
+    position: relative;
+  }
+
+  .site-nav-underline {
+    pointer-events: none;
+    position: absolute;
+    inset-block-end: 0.1em;
+    inset-inline-start: 0;
+    display: block;
+    width: var(--nav-underline-w, 0px);
+    height: 2px;
+    translate: var(--nav-underline-x, 0px) 0;
+    border-radius: 2px;
+    background-color: var(--color-accent);
+    opacity: 0;
+  }
+
+  .site-nav-underline.is-positioned {
+    opacity: 1;
+    transition:
+      translate 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      width 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 160ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-ready .site-nav {
+    animation: none;
+  }
+
+  .site-nav .nav-long,
+  .site-nav .nav-short {
+    transition: none;
+  }
+
+  .site-nav-underline.is-positioned {
+    transition: none;
+  }
+}
+
 /* Fanned screenshot deck inside a featured project card. All cards share a pivot
    well below the deck, so equal angle steps produce an even arc; hovering
    only has to lift the card. */
@@ -103,6 +251,26 @@
 /* Small label chip used for links and tech tags. */
 .tag {
   @apply border-edge rounded-full border px-3 py-1 text-xs;
+}
+
+/* Larger chip for the profile handles, which carry the card on their own. */
+.tag-lg {
+  @apply px-4 py-1.5 text-base xl:text-lg;
+}
+
+/* Profile cards keep the handle on the title row, wrapping under the title
+   instead of overflowing when the card is too narrow for both. */
+.profile-card {
+  @apply flex-row flex-wrap items-center gap-x-4 gap-y-3;
+}
+
+/* ReadAWrite mark: Flaticon has no glyph for it, so the Arcticons SVG is
+   masked in as a background and tinted with the surrounding text color. */
+.ra-mark {
+  @apply inline-block size-6 shrink-0;
+  background-color: currentColor;
+  -webkit-mask: url("/assets/readawrite.svg") center / contain no-repeat;
+  mask: url("/assets/readawrite.svg") center / contain no-repeat;
 }
 
 /* Italic serif accent word inside section headings. */
